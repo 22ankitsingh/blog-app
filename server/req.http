@@ -1,0 +1,106 @@
+GET http://localhost:3000/user-api/users
+
+GET http://localhost:3000/author-api/
+
+GET http://localhost:3000/admin-api/
+
+
+### CREATE AUTHOR
+
+POST http://localhost:3000/author-api/author
+Content-Type: application/json
+
+{
+    "role": "author",
+    "firstName": "author1",
+    "lastName": "author1",
+    "email": "author1@mail.com",
+    "profileImageUrl": "author image",
+    "isActive": true
+}
+
+### CREATE USER
+
+POST http://localhost:3000/user-api/user
+Content-Type: application/json
+
+{
+    "role": "user",
+    "firstName": "user1",
+    "lastName": "user1",
+    "email": "user1@mail.com",
+    "profileImageUrl": "user1 image",
+    "isActive": true
+}
+
+
+### Create new article
+
+POST http://localhost:3000/author-api/article
+Content-Type: application/json
+
+{
+    "authorData":{
+        "nameOfAuthor": "author1",
+        "email":"author1@mail.com",
+        "profileImageUrl": "author image"
+
+    },
+    "articleId": "{{$timestamp}}",
+    "title": "Fundamentals of JAVA",
+    "category": "test",
+    "content": "Java was developed in 1995. It is an OOP language",
+    "dateOfCreation": "{{$datetime iso8601}}",
+    "dateOfModification": "{{$datetime iso8601}}",
+    "isArticleActive": true,
+    "comments": []
+}
+
+### Read all articles by author
+
+GET http://localhost:3000/author-api/articles
+
+
+### Edit article by articleId
+
+PUT http://localhost:3000/author-api/article/1757762929
+Content-Type: application/json
+
+{   "_id": "68c55571c2a80ff6c928181a",
+    "authorData":{
+        "nameOfAuthor": "author1",
+        "email":"author1@mail.com",
+        "profileImageUrl": "author image"
+
+    },
+    "articleId": "{{$timestamp}}",
+    "title": "Fundamentals of JS",
+    "category": "test",
+    "content": "JS was is an OOP language",
+    "dateOfModification": "{{$datetime iso8601}}",
+    "isArticleActive": true,
+    "comments": []
+}
+
+
+### Delete article by articleId
+
+PUT http://localhost:3000/author-api/articles/1757764936
+Content-Type: application/json
+
+{   
+    "_id": "68c55571c2a80ff6c928181a",
+    "isArticleActive": false
+}  
+
+
+###  Posting comments on article by user
+
+PUT http://localhost:3000/user-api/comment/1757764936
+Content-Type: application/json
+
+{
+    "nameOfUser": "user1",
+    "comment": "This is a comment from user1"
+}
+ 
